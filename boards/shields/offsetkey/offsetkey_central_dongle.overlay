@@ -84,7 +84,7 @@
     input-processors = <&mouse_runtime_input_processor>;
 
     scroller {
-        layers = <1>;
+        layers = <2>;
         input-processors =
             <&zip_xy_to_scroll_mapper &scroll_runtime_input_processor>,
             <&zip_scroll_transform INPUT_TRANSFORM_Y_INVERT>;
