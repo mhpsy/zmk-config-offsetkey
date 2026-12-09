@@ -66,9 +66,9 @@ manifest:
       import: true
     - name: zmk-feature-kscan-diagnostics
     # ---- third-party helpers still needed by this firmware ----
-    - name: zmk-dongle-display
-      remote: tokyo2006
-      revision: main
+    # zmk-dongle-display (tokyo2006 @ 93098bd) is vendored into
+    # boards/shields/dongle_display with local changes (Arch icon, Caps-only
+    # lock indicator, non-scrolling layer name, BT status hidden on USB).
     - name: zmk-board-eyelash
       remote: a741725193
       revision: v4.0

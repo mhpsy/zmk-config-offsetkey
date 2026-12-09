@@ -100,7 +100,7 @@
  &kp UP_ARROW  &kp LEFT_ARROW  &kp RIGHT_ARROW  &kp DOWN_ARROW  &kp ENTER  &kp SPACE              &mkp LCLK  &mkp LCLK  &mkp RCLK      &none
             >;
 
-            label = "layer0";
+            label = "BASE";
             sensor-bindings = <&rsr_scrl &rsr_trans>;
         };
 
@@ -114,7 +114,7 @@
  &trans     &trans  &trans  &trans  &trans  &trans              &trans  &trans        &trans        &trans
             >;
 
-            label = "layer1";
+            label = "NAV";
             sensor-bindings = <&rsr_scrl &rsr_trans>;
         };
 
@@ -128,7 +128,7 @@
  &trans     &trans  &trans  &trans  &trans  &trans              &trans           &trans          &trans           &trans
             >;
 
-            label = "layer2";
+            label = "SYS";
             sensor-bindings = <&rsr_scrl &rsr_trans>;
         };
 
@@ -142,7 +142,7 @@
  &trans  &trans  &trans  &trans  &trans  &trans              &trans  &trans  &trans  &trans
             >;
 
-            label = "layer3";
+            label = "L3";
             sensor-bindings = <&rsr_scrl &rsr_trans>;
         };
     };
