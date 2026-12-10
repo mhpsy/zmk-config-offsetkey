@@ -1,0 +1,3 @@
+# Let members of the "input" group write to the hidraw nodes of ZMK keyboards
+# (1d50:615e), so offsetkey-host-status can send status reports to the dongle.
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1d50", ATTRS{idProduct}=="615e", GROUP="input", MODE="0660"

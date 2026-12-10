@@ -18,6 +18,7 @@ if(CONFIG_ZMK_DISPLAY AND CONFIG_ZMK_DISPLAY_STATUS_SCREEN_CUSTOM AND ((NOT CONF
         zephyr_library_sources(widgets/modifiers.c)
         zephyr_library_sources(widgets/modifiers_sym.c)
     endif()
+        zephyr_library_sources(widgets/host_status.c)
         zephyr_library_sources(widgets/output_status.c)
         zephyr_library_sources(widgets/output_status_sym.c)
     if (CONFIG_ZMK_BATTERY)
