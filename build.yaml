@@ -6,7 +6,9 @@ include:
   - board: eyelash_nano
     shield: offsetkey_central_dongle dongle_display
     snippet: studio-rpc-usb-uart
-    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n
+    # IDLE_TIMEOUT: the dongle is USB powered, so its display stays on for 2 min
+    # without typing (config/offsetkey.conf sets 15 s for the battery halves).
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_IDLE_TIMEOUT=120000
     artifact-name: offsetkey_dongle
   - board: eyelash_nano
     shield: settings_reset
