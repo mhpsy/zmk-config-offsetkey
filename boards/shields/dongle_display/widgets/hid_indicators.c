@@ -69,11 +69,43 @@ static void set_hidden(lv_obj_t *obj, bool hidden) {
     }
 }
 
+/*
+ * The host compositor rewrites every keyboard LED on key presses, which clears
+ * Kana until the ime-kana-led service puts it back a moment later. Switching to
+ * Chinese is shown at once, but a switch to English only counts once Kana has
+ * stayed off for IME_OFF_DELAY_MS, so those blips never reach the screen.
+ */
+#define IME_OFF_DELAY_MS 300
+
+static lv_timer_t *ime_off_timer;
+static lv_obj_t *ime_off_widget;
+static bool ime_shows_chinese;
+
+static void show_ime(lv_obj_t *widget, bool chinese) {
+    ime_shows_chinese = chinese;
+    set_hidden(lv_obj_get_child(widget, child_ime_zh), !chinese);
+    set_hidden(lv_obj_get_child(widget, child_ime_en), chinese);
+}
+
+static void ime_off_timer_cb(lv_timer_t *timer) {
+    lv_timer_pause(timer);
+    show_ime(ime_off_widget, false);
+}
+
 static void set_hid_indicators(lv_obj_t *widget, struct hid_indicators_state state) {
     bool chinese = state.hid_indicators & LED_KANA;
 
-    set_hidden(lv_obj_get_child(widget, child_ime_zh), !chinese);
-    set_hidden(lv_obj_get_child(widget, child_ime_en), chinese);
+    if (chinese) {
+        lv_timer_pause(ime_off_timer);
+        show_ime(widget, true);
+    } else if (ime_shows_chinese) {
+        ime_off_widget = widget;
+        lv_timer_reset(ime_off_timer);
+        lv_timer_resume(ime_off_timer);
+    } else {
+        show_ime(widget, false);
+    }
+
     /* Num Lock is permanently on for most hosts and Scroll Lock is irrelevant,
      * so Caps Lock is the only lock worth screen space. */
     lv_label_set_text(lv_obj_get_child(widget, child_caps),
@@ -111,6 +143,9 @@ int zmk_widget_hid_indicators_init(struct zmk_widget_hid_indicators *widget, lv_
     lv_obj_t *caps = lv_label_create(widget->obj);
     lv_label_set_text(caps, "");
     lv_obj_align(caps, LV_ALIGN_TOP_LEFT, 24, 2);
+
+    ime_off_timer = lv_timer_create(ime_off_timer_cb, IME_OFF_DELAY_MS, NULL);
+    lv_timer_pause(ime_off_timer);
 
     sys_slist_append(&widgets, &widget->node);
 
